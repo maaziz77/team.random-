@@ -9,12 +9,15 @@
 ```bash
 git clone <repo-url>
 cd team.random-
-docker compose up --build
+docker compose up --build -d
+docker compose ps          # app, auth, db and nginx all "running"
+curl -I http://localhost:8080
 ```
 
 Open **http://localhost:8080** — no other steps needed.
 
 > If port 8080 is busy, copy `.env.example` to `.env` and set `APP_PORT=8090` (or any free port).
+> To see logs: `docker compose logs -f`. To stop: `docker compose down`.
 
 ---
 
@@ -104,12 +107,13 @@ The in-browser **G** key (how-to overlay) overlays the A\* path the server is us
 
 **Manual:** in the lobby, click **Add bots** to fill the session with server-controlled players, then press **Start**. Watch a full round play out.
 
-**Automated end-to-end test** (requires a running stack on port 8080):
+**Automated end-to-end test** (requires the stack running on port 8080):
 
 ```bash
-cd tests
-npm install
-node e2e.js
+docker compose up --build -d
+docker compose ps          # app, auth, db and nginx all "running"
+curl -I http://localhost:8080
+cd tests && npm install && node e2e.js
 ```
 
 Should end with `all passed` (41 checks: security, bots, lobby, maze). Run it twice in a row; both must pass.
